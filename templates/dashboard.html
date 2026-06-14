@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<section class="stats">
+    <div class="card stat"><span>{{ product_count }}</span><p>produtos cadastrados</p></div>
+    <div class="card stat"><span>{{ total_items }}</span><p>itens em estoque</p></div>
+    <div class="card stat danger"><span>{{ low_stock|length }}</span><p>alertas de estoque mínimo</p></div>
+</section>
+
+<section class="card">
+    <h2>Produtos abaixo ou no estoque mínimo</h2>
+    {% if low_stock %}
+    <table>
+        <thead><tr><th>Produto</th><th>SKU</th><th>Saldo</th><th>Mínimo</th><th>Local</th></tr></thead>
+        <tbody>
+            {% for p in low_stock %}
+            <tr class="low-stock"><td>{{ p.name }}</td><td>{{ p.sku or '-' }}</td><td>{{ p.quantity }}</td><td>{{ p.min_quantity }}</td><td>{{ p.location or '-' }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhum produto em nível crítico.</p>
+    {% endif %}
+</section>
+{% endblock %}

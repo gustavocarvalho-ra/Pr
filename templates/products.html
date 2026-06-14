@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-title">
+    <h1>Produtos</h1>
+    <a class="button" href="{{ url_for('product_new') }}">Novo produto</a>
+</div>
+<form method="get" class="search-form">
+    <input type="text" name="q" value="{{ search }}" placeholder="Buscar por nome, SKU ou categoria">
+    <button type="submit">Buscar</button>
+</form>
+<section class="card">
+    <table>
+        <thead><tr><th>Nome</th><th>SKU</th><th>Categoria</th><th>Saldo</th><th>Mínimo</th><th>Local</th><th>Ações</th></tr></thead>
+        <tbody>
+            {% for p in products %}
+            <tr class="{{ 'low-stock' if p.low_stock else '' }}">
+                <td>{{ p.name }}</td><td>{{ p.sku or '-' }}</td><td>{{ p.category or '-' }}</td><td>{{ p.quantity }} {{ p.unit }}</td><td>{{ p.min_quantity }}</td><td>{{ p.location or '-' }}</td>
+                <td><a href="{{ url_for('product_edit', product_id=p.id) }}">Editar</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

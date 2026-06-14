@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Relatórios</h1>
+<section class="card">
+    <h2>Resumo do estoque atual</h2>
+    <table>
+        <thead><tr><th>Produto</th><th>Saldo</th><th>Mínimo</th><th>Status</th></tr></thead>
+        <tbody>
+            {% for p in products %}
+            <tr class="{{ 'low-stock' if p.low_stock else '' }}">
+                <td>{{ p.name }}</td>
+                <td>{{ p.quantity }} {{ p.unit }}</td>
+                <td>{{ p.min_quantity }}</td>
+                <td>{{ 'Repor estoque' if p.low_stock else 'Normal' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+<section class="card">
+    <h2>Alertas gerenciais</h2>
+    <p>{{ low_stock|length }} produto(s) estão abaixo ou no limite mínimo definido.</p>
+</section>
+{% endblock %}

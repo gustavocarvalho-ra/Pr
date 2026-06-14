@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estoque Fácil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Estoque Fácil</div>
+        {% if current_user.name %}
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('products') }}">Produtos</a>
+            <a href="{{ url_for('movement_new') }}">Movimentar</a>
+            <a href="{{ url_for('movements') }}">Histórico</a>
+            <a href="{{ url_for('reports') }}">Relatórios</a>
+            {% if current_user.role == 'Administrador' %}
+            <a href="{{ url_for('users') }}">Usuários</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Sair</a>
+        </nav>
+        {% endif %}
+    </header>
+    <main class="container">
+        {% if current_user.name %}
+        <p class="userbox">Usuário: <strong>{{ current_user.name }}</strong> | Perfil: <strong>{{ current_user.role }}</strong></p>
+        {% endif %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

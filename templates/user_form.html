@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Novo usuário</h1>
+<section class="card">
+<form method="post" class="form grid-form">
+    <label>Nome *
+        <input type="text" name="name" required>
+    </label>
+    <label>Login *
+        <input type="text" name="username" required>
+    </label>
+    <label>Senha *
+        <input type="password" name="password" minlength="6" required>
+    </label>
+    <label>Perfil *
+        <select name="role" required>
+            <option value="Comum">Comum</option>
+            <option value="Administrador">Administrador</option>
+        </select>
+    </label>
+    <div class="form-actions">
+        <button type="submit">Cadastrar usuário</button>
+        <a class="button secondary" href="{{ url_for('users') }}">Cancelar</a>
+    </div>
+</form>
+</section>
+{% endblock %}

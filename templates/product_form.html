@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ 'Editar produto' if product else 'Novo produto' }}</h1>
+<section class="card">
+<form method="post" class="form grid-form">
+    <label>Nome do produto *
+        <input type="text" name="name" required value="{{ product.name if product else '' }}">
+    </label>
+    <label>SKU
+        <input type="text" name="sku" value="{{ product.sku if product else '' }}">
+    </label>
+    <label>Categoria
+        <input type="text" name="category" value="{{ product.category if product else '' }}">
+    </label>
+    <label>Unidade
+        <input type="text" name="unit" value="{{ product.unit if product else 'un' }}">
+    </label>
+    {% if not product %}
+    <label>Quantidade inicial *
+        <input type="number" min="0" step="1" name="quantity" required value="0">
+    </label>
+    {% endif %}
+    <label>Quantidade mínima *
+        <input type="number" min="0" step="1" name="min_quantity" required value="{{ product.min_quantity if product else 0 }}">
+    </label>
+    <label>Localização
+        <input type="text" name="location" value="{{ product.location if product else '' }}">
+    </label>
+    <div class="form-actions">
+        <button type="submit">Salvar</button>
+        <a class="button secondary" href="{{ url_for('products') }}">Cancelar</a>
+    </div>
+</form>
+</section>
+{% endblock %}

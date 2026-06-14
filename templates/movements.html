@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-title">
+    <h1>Histórico de movimentações</h1>
+    <a class="button" href="{{ url_for('movement_new') }}">Nova movimentação</a>
+</div>
+<section class="card">
+<table>
+    <thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Usuário</th><th>Motivo</th></tr></thead>
+    <tbody>
+        {% for m in movements %}
+        <tr>
+            <td>{{ m.created_at }}</td><td>{{ m.product_name }}</td><td><span class="badge {{ m.movement_type|lower }}">{{ m.movement_type }}</span></td><td>{{ m.quantity }}</td><td>{{ m.user_name }}</td><td>{{ m.reason or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</section>
+{% endblock %}

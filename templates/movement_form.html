@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Registrar entrada ou saída</h1>
+<section class="card">
+<form method="post" class="form grid-form">
+    <label>Produto *
+        <select name="product_id" required>
+            {% for p in products %}
+            <option value="{{ p.id }}">{{ p.name }} - saldo atual: {{ p.quantity }} {{ p.unit }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Tipo *
+        <select name="movement_type" required>
+            <option value="ENTRADA">Entrada</option>
+            <option value="SAIDA">Saída</option>
+        </select>
+    </label>
+    <label>Quantidade *
+        <input type="number" min="1" step="1" name="quantity" required>
+    </label>
+    <label>Motivo/observação
+        <input type="text" name="reason" placeholder="Compra, venda, ajuste, retirada interna...">
+    </label>
+    <div class="form-actions">
+        <button type="submit">Registrar movimentação</button>
+    </div>
+</form>
+</section>
+{% endblock %}

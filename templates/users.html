@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-title">
+    <h1>Usuários</h1>
+    <a class="button" href="{{ url_for('user_new') }}">Novo usuário</a>
+</div>
+<section class="card">
+<table>
+    <thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Status</th><th>Criado em</th></tr></thead>
+    <tbody>
+        {% for u in users %}
+        <tr><td>{{ u.name }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ 'Ativo' if u.active else 'Inativo' }}</td><td>{{ u.created_at }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</section>
+{% endblock %}
